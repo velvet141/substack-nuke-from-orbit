@@ -1,0 +1,12 @@
+{
+  "name": "substack-nuke-from-orbit",
+  "private": true,
+  "description": "Tests for the Nuke From Orbit userscript",
+  "scripts": {
+    "test": "playwright test tests/logic.spec.js",
+    "test:live": "playwright test tests/live.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
