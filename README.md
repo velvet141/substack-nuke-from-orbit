@@ -74,9 +74,9 @@ You need to be signed in to Substack.
 | **2** | …plus everyone who liked the post |
 | **3** | …plus the subscribers and followers of everyone who liked it |
 
-<p align="center"><img src="assets/degree.png" width="480" alt="Dialog titled How far should the nuke reach, with three options: 1, the author and their subscribers and followers, 293 accounts; 2, plus everyone who liked this post, 87 likers; 3, plus the likers' own subscribers and followers, up to about 34,800 accounts"></p>
+<p align="center"><img src="assets/degree.png" width="480" alt="Dialog titled How far should the nuke reach, with three options: 1, the author and their subscribers and followers, 293 accounts; 2, plus everyone who liked this post, 87 likers; 3, plus the likers' own subscribers and followers, which can run to thousands of accounts"></p>
 
-> **Degree 3 is big.** Each liker brings up to ~400 accounts of their own, many of whom have nothing to do with the post. The script has to look up every liker first (several minutes), then blocking can take hours. You'll see the exact count before anything is blocked.
+> **Degree 3 is big.** Each liker brings their own subscribers and followers, often hundreds, many of whom have nothing to do with the post. The script has to look up every liker first (several minutes), then blocking can take hours. You'll see the exact count before anything is blocked.
 
 **3. Decide about mutuals.** If anyone in range also follows or subscribes to you, you're asked about them first.
 
@@ -103,8 +103,7 @@ Undo is worked out from the lists as they are now, so a few things to know:
 
 ## Limits
 
-- **Only the first couple hundred of each list.** Substack's public lists stop at around 200 subscribers and 200 followers per profile, then say "and N others". There's no way to page further, so for large accounts the nuke covers a sample, not everyone. The same cap applies to your own lists when spotting mutuals, so some mutuals may not be recognised.
-- **Only the first 100 likers.** Substack lists at most 100 people who liked a post.
+- **Only what Substack lists for you.** The nuke covers the subscribers, followers and likers Substack returns to your account. Signed out, that stops at around 200 per list and 100 likers per post; signed in it can be more. For very large accounts it may still not be everyone, and the same applies to your own lists when spotting mutuals.
 - **substack.com only.** The items appear on `substack.com` (profiles, the feed, Notes), not on publication sites like `name.substack.com` or custom domains.
 - **It can break.** It uses the same internal requests as Substack's own Block button, and reads which post a menu belongs to from Substack's page internals. If Substack changes either, the script will stop working until it's updated.
 - **It takes a while.** About 1.5 seconds per account, longer if Substack starts limiting requests.

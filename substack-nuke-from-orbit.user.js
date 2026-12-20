@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Substack: Nuke From Orbit
 // @namespace    https://github.com/velvet141/substack-nuke-from-orbit
-// @version      1.4.0
+// @version      1.4.1
 // @description  Adds "Nuke From Orbit" to Substack profile and post menus: blocks the author's subscribers and followers (and optionally the post's likers and their audiences), then the author. Includes Undo.
 // @author       velvet141
 // @homepageURL  https://github.com/velvet141/substack-nuke-from-orbit
@@ -92,7 +92,7 @@
       .flatMap((g) => g.users || []);
   }
 
-  // A user's public subscribers + followers (Substack shows ~200 of each).
+  // A user's public subscribers + followers (as many as Substack returns; signed out that's ~200 of each).
   // `gap` > 0 fetches the two lists one after the other, to go easy on the rate limit.
   async function audienceOf(userId, gap = 0) {
     const url = (list) => `/api/v1/user/${userId}/subscriber-lists?lists=${list}`;
@@ -242,9 +242,9 @@
     return dialog(ui,
       title(`☢ How far should the ${verb} reach?`) +
       opt(1, `${esc(profile.name || profile.handle)} and their subscribers/followers`, plural(merge(data, 1, []).length, 'account', 'accounts')) +
-      opt(2, '…plus everyone who liked this post', `${plural(likers.length, 'liker', 'likers')} (Substack shows at most 100)`) +
+      opt(2, '…plus everyone who liked this post', plural(likers.length, 'liker', 'likers')) +
       opt(3, "…plus the likers' own subscribers/followers",
-        `up to ~${(likers.length * 400).toLocaleString()} accounts. Collecting them takes at least ${duration(likers.length * 2 * FETCH_DELAY_MS).replace('about ', '')} first, longer if Substack starts limiting requests.`),
+        `can run to thousands of accounts. Looking up all ${plural(likers.length, 'liker', 'likers')} takes at least ${duration(likers.length * 2 * FETCH_DELAY_MS).replace('about ', '')} first, longer if Substack starts limiting requests. You'll see the exact count before anything is blocked.`),
       [
         { label: 'Cancel', value: null },
         { label: 'Next', color: 'red', value: () => Number(ui.box.querySelector('input[name="nfo-degree"]:checked')?.value || 1) },
@@ -350,7 +350,7 @@
         `<div>Block <b>${targets.length.toLocaleString()}</b> ${targets.length === 1 ? 'account' : 'accounts'}, then <b>${name}</b>:</div>` +
         breakdown(targets, ctx.handle) +
         note(`Skipping ${plural(skippedMutuals, 'mutual', 'mutuals')} and ${skippedBlocked} already blocked.<br>
-          Substack only shows the first few hundred of each list (and 100 likers), so big accounts are only partly covered.<br>
+          Only accounts Substack lists for you are included. For very large accounts that may not be everyone.<br>
           Takes ${duration(targets.length * DELAY_MS)}. Keep this tab open.`),
         [{ label: 'Cancel', value: false }, { label: 'Nuke it', color: 'red', value: true }]);
       if (!ok) return ui.close();
