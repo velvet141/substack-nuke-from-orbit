@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" height="128" alt="Nuke From Orbit logo: a white mushroom cloud on an orange tile">
+  <img src="assets/logo.svg" width="128" height="128" alt="Nuke From Orbit logo: a white mushroom cloud on an orange tile"><br>
+  <img src="assets/stratagem.svg" width="226" height="28" alt="Arrow code: down, up, left, down, up, right, down, up">
 </p>
 
 <h1 align="center">Nuke From Orbit</h1>
