@@ -18,6 +18,10 @@
   <a href="#limits">Limits</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/velvet141/substack-nuke-from-orbit/actions/workflows/tests.yml"><img src="https://github.com/velvet141/substack-nuke-from-orbit/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+</p>
+
 ---
 
 When a post is being used to pile on you, blocking one account doesn't stop its audience from showing up in your replies. **Nuke From Orbit** adds two items to the "…" menu on Substack profiles, posts and Notes:
